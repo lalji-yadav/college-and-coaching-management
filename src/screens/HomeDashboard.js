@@ -1,5 +1,13 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
+import AddTeacherForm from './AddTeachers';
+import ListOfStudents from './ListStudents';
+import ListOfTeachers from './ListTeachers';
+import ManageUsers from './ManageUsers';
+import RevenueAnalytics from './RevenueAnalytics';
+import FeeStructure from './FeeStructures';
+import SpecialOffers from './SpecialOffers';
+
 
 const { width } = Dimensions.get('window');
 const cardWidth = (width - 45) / 2; // 2 cards per row with margin
@@ -13,7 +21,7 @@ const HomeScreen = ({ navigation }) => {
         {/* Add Teacher */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#1E90FF' }]}
-          onPress={() => navigation.navigate('AddTeacherScreen')}
+          onPress={() => navigation.navigate('AddTeacherForm')}
         >
           <Text style={styles.cardText}>Add Teacher</Text>
         </TouchableOpacity>
@@ -21,7 +29,7 @@ const HomeScreen = ({ navigation }) => {
         {/* List of Teachers */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#32CD32' }]}
-          onPress={() => navigation.navigate('ListTeacherScreen')}
+          onPress={() => navigation.navigate('ListOfTeachers')}
         >
           <Text style={styles.cardText}>List of Teachers</Text>
         </TouchableOpacity>
@@ -29,7 +37,7 @@ const HomeScreen = ({ navigation }) => {
         {/* List of Students */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#FF8C00' }]}
-          onPress={() => navigation.navigate('ListStudentScreen')}
+          onPress={() => navigation.navigate('ListOfStudents')}
         >
           <Text style={styles.cardText}>List of Students</Text>
         </TouchableOpacity>
@@ -37,23 +45,23 @@ const HomeScreen = ({ navigation }) => {
         {/* Analytics */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#8A2BE2' }]}
-          onPress={() => navigation.navigate('AnalyticsScreen')}
+          onPress={() => navigation.navigate('RevenueAnalytics')}
         >
-          <Text style={styles.cardText}>Analytics</Text>
+          <Text style={styles.cardText}>Revenue Analytics</Text>
         </TouchableOpacity>
 
         {/* Manage */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#20B2AA' }]}
-          onPress={() => navigation.navigate('ManageScreen')}
+          onPress={() => navigation.navigate('ManageUsers')}
         >
-          <Text style={styles.cardText}>Manage</Text>
+          <Text style={styles.cardText}>Manage Users</Text>
         </TouchableOpacity>
 
         {/* Fee Structures */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#FF1493' }]}
-          onPress={() => navigation.navigate('FeeStructureScreen')}
+          onPress={() => navigation.navigate('FeeStructure')}
         >
           <Text style={styles.cardText}>Fee Structures</Text>
         </TouchableOpacity>
@@ -61,7 +69,7 @@ const HomeScreen = ({ navigation }) => {
         {/* Special Offers */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#FF4500' }]}
-          onPress={() => navigation.navigate('SpecialOffersScreen')}
+          onPress={() => navigation.navigate('SpecialOffers')}
         >
           <Text style={styles.cardText}>Special Offers</Text>
         </TouchableOpacity>
