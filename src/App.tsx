@@ -10,6 +10,7 @@ import ManageUsers from './screens/ManageUsers';
 import RevenueAnalytics from './screens/RevenueAnalytics';
 import FeeStructure from './screens/FeeStructures';
 import SpecialOffers from './screens/SpecialOffers';
+import ForgotPasswordScreen from './screens/forgotPassword';
 
 
 
@@ -71,6 +72,12 @@ const App = () => {
           name="SpecialOffers"
           component={SpecialOffers}
           options={{ title: 'Special Offers' }}
+        />
+
+        <Stack.Screen
+          name="ForgotPasswordScreen"
+          component={ForgotPasswordScreen}
+          options={{ title: 'Forgot Password' }}
         />
 
 
