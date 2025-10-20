@@ -10,7 +10,7 @@ import ManageUsers from './screens/ManageUsers';
 import RevenueAnalytics from './screens/RevenueAnalytics';
 import FeeStructure from './screens/FeeStructures';
 import SpecialOffers from './screens/SpecialOffers';
-import ForgotPasswordScreen from './screens/forgotPassword';
+import ForgotPasswordScreen from './screens/ForgotPassword';
 
 
 

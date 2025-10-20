@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '@react-native-vector-icons/material-icons';
-import ForgotPasswordScreen from './forgotPassword';
+import ForgotPasswordScreen from './ForgotPassword';
 
 
 const LoginScreen = ({ navigation }) => {
@@ -15,7 +15,7 @@ const LoginScreen = ({ navigation }) => {
 
   const handleLogin = () => {
     if (userId === '' || password === '') {
-      Alert.alert('Error', 'Please enter both User ID and Password');
+      Alert.alert('Error', 'Please enter both User ID and Password'); 
     } else {
       navigation.navigate('Home', { user: userId });
     }
