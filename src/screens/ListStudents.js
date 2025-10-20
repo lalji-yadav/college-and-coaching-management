@@ -4,35 +4,46 @@ import { View, Text, FlatList, StyleSheet, Image, TouchableOpacity, Dimensions }
 
 const { width } = Dimensions.get('window');
 
-// Sample student data
-const studentsData = [
-  { id: '1', name: 'Rahul Sharma', class: '10th',  },
-  { id: '2', name: 'Anjali Verma', class: '9th',  },
-  { id: '3', name: 'Karan Singh', class: '12th',  },
-  { id: '4', name: 'Pooja Gupta', class: '11th',  },
-];
-
 const ListOfStudents = ({ navigation }) => {
 
-  const renderStudentCard = ({ item }) => (
-    <TouchableOpacity style={styles.card}>
-    
-      <View style={styles.info}>
-        <Text style={styles.name}>{item.name}</Text>
-        <Text style={styles.class}>Class: {item.class}</Text>
-      </View>
-    </TouchableOpacity>
-  );
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>List of Students</Text>
-      <FlatList
-        data={studentsData}
-        keyExtractor={(item) => item.id}
-        renderItem={renderStudentCard}
-        contentContainerStyle={{ paddingBottom: 20 }}
-      />
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.title}>Total Students in 9th: 1000</Text>
+
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.title}>Total Students in 10th: 1000</Text>
+
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.title}>Total Students in 11th: 1000</Text>
+
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.title}>Total Students in 12th: 1000</Text>
+
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.title}>Total Students in NEET: 1000</Text>
+
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.title}>Total Students in JEE: 1000</Text>
+
+      </TouchableOpacity>
+
+
+
+
     </View>
   );
 };
@@ -46,8 +57,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: 18,
+    fontWeight: '500',
     color: '#4b0f93ff',
     marginBottom: 15,
     textAlign: 'center',
@@ -64,12 +75,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 5,
     elevation: 3,
-  },
-  avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    marginRight: 15,
   },
   info: {
     flex: 1,

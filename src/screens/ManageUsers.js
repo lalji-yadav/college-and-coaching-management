@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1E90FF',
+    color: '#4b0f93ff',
     marginBottom: 15,
     textAlign: 'center',
   },
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   editButton: {
-    backgroundColor: '#1E90FF',
+    backgroundColor: '#4b0f93ff',
     paddingVertical: 5,
     paddingHorizontal: 10,
     borderRadius: 5,

@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1E90FF',
+    color: '#4b0f93ff',
     textAlign: 'center',
     marginBottom: 20,
   },
@@ -97,6 +97,6 @@ const styles = StyleSheet.create({
   value: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#1E90FF',
+    color: '#4b0f93ff',
   },
 });
