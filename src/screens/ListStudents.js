@@ -6,17 +6,17 @@ const { width } = Dimensions.get('window');
 
 // Sample student data
 const studentsData = [
-  { id: '1', name: 'Rahul Sharma', class: '10th', avatar: 'https://i.pravatar.cc/100?img=5' },
-  { id: '2', name: 'Anjali Verma', class: '9th', avatar: 'https://i.pravatar.cc/100?img=6' },
-  { id: '3', name: 'Karan Singh', class: '12th', avatar: 'https://i.pravatar.cc/100?img=7' },
-  { id: '4', name: 'Pooja Gupta', class: '11th', avatar: 'https://i.pravatar.cc/100?img=8' },
+  { id: '1', name: 'Rahul Sharma', class: '10th',  },
+  { id: '2', name: 'Anjali Verma', class: '9th',  },
+  { id: '3', name: 'Karan Singh', class: '12th',  },
+  { id: '4', name: 'Pooja Gupta', class: '11th',  },
 ];
 
 const ListOfStudents = ({ navigation }) => {
 
   const renderStudentCard = ({ item }) => (
     <TouchableOpacity style={styles.card}>
-      <Image source={{ uri: item.avatar }} style={styles.avatar} />
+    
       <View style={styles.info}>
         <Text style={styles.name}>{item.name}</Text>
         <Text style={styles.class}>Class: {item.class}</Text>
@@ -46,9 +46,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   title: {
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: 'bold',
-    color: '#1E90FF',
+    color: '#4b0f93ff',
     marginBottom: 15,
     textAlign: 'center',
   },

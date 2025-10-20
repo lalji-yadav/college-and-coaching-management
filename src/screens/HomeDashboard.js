@@ -7,6 +7,10 @@ import ManageUsers from './ManageUsers';
 import RevenueAnalytics from './RevenueAnalytics';
 import FeeStructure from './FeeStructures';
 import SpecialOffers from './SpecialOffers';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 
 
 const { width } = Dimensions.get('window');
@@ -15,80 +19,86 @@ const cardWidth = (width - 45) / 2; // 2 cards per row with margin
 const HomeScreen = ({ navigation }) => {
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Home Dashboard</Text>
+
+      {/* <Text style={styles.title}>Home Dashboard</Text> */}
 
       <View style={styles.grid}>
+
         {/* Add Teacher */}
+
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#1E90FF' }]}
-          onPress={() => navigation.navigate('AddTeacherForm')}
-        >
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('AddTeacherForm')}>
+      
+          <Icon name="person-add" size={30} color="#f8efefff" style={{ marginRight: 8 }} />
           <Text style={styles.cardText}>Add Teacher</Text>
         </TouchableOpacity>
 
         {/* List of Teachers */}
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#32CD32' }]}
-          onPress={() => navigation.navigate('ListOfTeachers')}
-        >
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('ListOfTeachers')}>
+
+          <Icon name="list" size={30} color="#f8efefff" style={{ marginRight: 8 }} />
+
           <Text style={styles.cardText}>List of Teachers</Text>
         </TouchableOpacity>
 
         {/* List of Students */}
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#FF8C00' }]}
-          onPress={() => navigation.navigate('ListOfStudents')}
-        >
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('ListOfStudents')}>
+  
+          <MaterialIcons name="list-alt" color="#f8efefff" size={30} />
           <Text style={styles.cardText}>List of Students</Text>
         </TouchableOpacity>
 
         {/* Analytics */}
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#8A2BE2' }]}
-          onPress={() => navigation.navigate('RevenueAnalytics')}
-        >
-          <Text style={styles.cardText}>Revenue Analytics</Text>
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('RevenueAnalytics')}> 
+
+      <Icon name="money" size={30} color="#d3c209ff" style={{ marginRight: 8 }} /> 
+
+          <Text style={styles.cardText}>💰 Revenue </Text>
         </TouchableOpacity>
 
         {/* Manage */}
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#20B2AA' }]}
-          onPress={() => navigation.navigate('ManageUsers')}
-        >
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('ManageUsers')}>
+
+          <MaterialIcons name="manage-accounts" color="#f8efefff" size={30} />
           <Text style={styles.cardText}>Manage Users</Text>
         </TouchableOpacity>
 
         {/* Fee Structures */}
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#FF1493' }]}
-          onPress={() => navigation.navigate('FeeStructure')}
-        >
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('FeeStructure')}>
+
+          <MaterialIcons name="menu-book" color="#f8efefff" size={30} />
           <Text style={styles.cardText}>Fee Structures</Text>
         </TouchableOpacity>
 
         {/* Special Offers */}
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#FF4500' }]}
-          onPress={() => navigation.navigate('SpecialOffers')}
-        >
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('SpecialOffers')}>
+
+          <MaterialIcons name="local-offer" color="#f8efefff" size={30} />  
           <Text style={styles.cardText}>Special Offers</Text>
         </TouchableOpacity>
 
         {/* More Courses */}
         <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#00CED1' }]}
-          onPress={() => navigation.navigate('MoreCoursesScreen')}
-        >
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('MoreCoursesScreen')}>
+
+          <MaterialIcons name="more" color="#f8efefff" size={24} />
           <Text style={styles.cardText}>More Courses</Text>
         </TouchableOpacity>
 
-        {/* Others */}
-        <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#708090' }]}
-          onPress={() => navigation.navigate('OthersScreen')}
-        >
-          <Text style={styles.cardText}>Others</Text>
-        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -98,6 +108,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
+    marginTop:50,
     backgroundColor: '#f4f4f4',
   },
   title: {

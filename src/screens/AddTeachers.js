@@ -8,11 +8,9 @@ import { yupResolver } from '@hookform/resolvers/yup';
 const teacherSchema = yup.object().shape({
   name: yup.string().required('Name is required'),
   email: yup.string().email('Invalid email').required('Email is required'),
-  phone: yup
-    .string()
-    .matches(/^[0-9]{10}$/, 'Phone must be 10 digits')
-    .required('Phone is required'),
+  phone: yup.string().matches(/^[0-9]{10}$/, 'Phone must be 10 digits').required('Phone is required'),
   subject: yup.string().required('Subject is required'),
+  salary: yup.string().required('Salary is required'),
 });
 
 const AddTeacherForm = () => {
@@ -27,7 +25,9 @@ const AddTeacherForm = () => {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Add Teacher</Text>
+
+
+      {/* <Text style={styles.title}>Add Teacher</Text> */}
 
       {/* Name */}
       <Text style={styles.label}>Name</Text>
@@ -95,6 +95,22 @@ const AddTeacherForm = () => {
       />
       {errors.subject && <Text style={styles.errorText}>{errors.subject.message}</Text>}
 
+      {/* Salary */}
+      <Text style={styles.label}>Salary</Text>
+      <Controller
+        control={control}
+        name="salary"
+        render={({ field: { onChange, value } }) => (
+          <TextInput
+            style={[styles.input, errors.subject && styles.errorInput]}
+            placeholder="Enter Salary"
+            value={value}
+            onChangeText={onChange}
+          />
+        )}
+      />
+      {errors.salary && <Text style={styles.errorText}>{errors.salary.message}</Text>}
+
       {/* Submit */}
       <TouchableOpacity style={styles.button} onPress={handleSubmit(onSubmit)}>
         <Text style={styles.buttonText}>Add Teacher</Text>
@@ -119,11 +135,11 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 10,
     marginBottom: 5,
-    fontSize: 16,
-    color: '#34495e',
+    fontSize: 14,
+    color: '#4b0f93ff',
   },
   input: {
-    padding: 12,
+    padding: 8,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#dcdde1',
@@ -137,7 +153,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   button: {
-    backgroundColor: '#0984e3',
+    backgroundColor: '#4b0f93ff',
     padding: 15,
     marginTop: 20,
     borderRadius: 8,
