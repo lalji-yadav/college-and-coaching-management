@@ -1,92 +1,177 @@
-// screens/ListOfStudents.js
-import React from 'react';
-import { View, Text, FlatList, StyleSheet, Image, TouchableOpacity, Dimensions } from 'react-native';
+import * as React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import StudentDetailsScreen from './StudentDetailsScreen';
+// import StudentDashboard from './StudentDashboard';
 
-const { width } = Dimensions.get('window');
-
-const ListOfStudents = ({ navigation }) => {
 
 
+function Offline({ navigation }) {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>List of Students</Text>
 
-      <TouchableOpacity style={styles.card}>
-        <Text style={styles.title}>Total Students in 9th: 1000</Text>
+      {/* Goal Buttons */}
+      <View style={styles.grid}>
 
+        <TouchableOpacity style={styles.card}
+           onPress={() => navigation.navigate('StudentDetailsScreen')}
+          >
+          <Text style={styles.cardText}>Class 9 - Science :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: Class 10')}>
+          <Text style={styles.cardText}>Class 10 - Science :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: Class 11')}>
+          <Text style={styles.cardText}>Class 11 - Science :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: Class 12')}>
+          <Text style={styles.cardText}>Class 12 - Science :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: NEET')}>
+          <Text style={styles.cardText}>NEET Preparation :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: JEE')}>
+          <Text style={styles.cardText}>JEE Advanced :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: Others')}>
+          <Text style={styles.cardText}>Others</Text>
+        </TouchableOpacity>
+
+
+      </View>
+    </View>
+  );
+}
+
+function Online() {
+  return (
+    <View style={styles.screenContainer}>
+
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 9')}>
+        <Text style={styles.cardText}>Class 9 :1000</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card}>
-        <Text style={styles.title}>Total Students in 10th: 1000</Text>
-
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 10')}>
+        <Text style={styles.cardText}>Class 10 :1000</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card}>
-        <Text style={styles.title}>Total Students in 11th: 1000</Text>
-
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 11')}>
+        <Text style={styles.cardText}>Class 11 :1000</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card}>
-        <Text style={styles.title}>Total Students in 12th: 1000</Text>
-
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 12')}>
+        <Text style={styles.cardText}>Class 12 :1000</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card}>
-        <Text style={styles.title}>Total Students in NEET: 1000</Text>
-
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: NEET')}>
+        <Text style={styles.cardText}>NEET :1000</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card}>
-        <Text style={styles.title}>Total Students in JEE: 1000</Text>
-
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: JEE')}>
+        <Text style={styles.cardText}>JEE :1000</Text>
       </TouchableOpacity>
 
-
-
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Others')}>
+        <Text style={styles.cardText}>Others</Text>
+      </TouchableOpacity>
 
     </View>
   );
-};
+}
 
-export default ListOfStudents;
+const Tab = createMaterialTopTabNavigator();
+
+export default function ListOfStudents({ navigation }) {
+  return (
+    <View style={{ flex: 1 }}>
+      {/* 👉 Text above the top tabs */}
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Total Students 📚</Text>
+        {/* <Text style={styles.headerText}>Explore All Exams At Divine</Text>
+        <Text style={styles.subtitle}>Choose your class or exam preparation</Text> */}
+
+      </View>
+
+      {/* 👉 Top Tabs Below */}
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: '#4b0f93ff',
+          tabBarInactiveTintColor: 'gray',
+          tabBarLabelStyle: { fontSize: 14, fontWeight: 'bold' },
+          tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
+        }}
+      >
+        <Tab.Screen name="Offline" component={Offline} />
+        <Tab.Screen name="Online" component={Online} />
+      </Tab.Navigator>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 15,
-    backgroundColor: '#F5F5F5',
+  header: {
+    padding: 16,
+    //alignItems: 'center',
+    backgroundColor: '#f9f9f9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
   },
-  title: {
+  headerText: {
     fontSize: 18,
     fontWeight: '500',
     color: '#4b0f93ff',
-    marginBottom: 15,
-    textAlign: 'center',
+    alignItems: 'left',
+  },
+  screenContainer: {
+    flex: 1,
+   // justifyContent: 'center',
+   // alignItems: 'center',
+  },
+  grid: {
+    // flexDirection: 'row',
+    // justifyContent: 'space-around',
+    // marginTop: 20,
+    // paddingHorizontal: 10,
   },
   card: {
-    flexDirection: 'row',
+    width: '90%',
+    height: 45,
+    borderRadius: 15,
     alignItems: 'center',
-    backgroundColor: '#fff',
-    padding: 15,
-    marginBottom: 10,
-    borderRadius: 10,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 5,
-    elevation: 3,
+    borderWidth: 1,
+    backgroundColor: '#f9f9f9',
+    marginVertical: 4,
+    marginHorizontal: 20,
+    borderColor: '#4b0f93ff'
   },
-  info: {
-    flex: 1,
-  },
-  name: {
-    fontSize: 18,
+  cardText: {
+    color: '#4b0f93ff',
+    fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    marginTop: 8,
   },
-  class: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 3,
-  },
+  subtitle: {
+    color: '#4b0f93ff',
+  }
+
 });

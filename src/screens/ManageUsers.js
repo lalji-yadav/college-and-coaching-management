@@ -1,121 +1,125 @@
-// screens/ManageUsers.js
-import React from 'react';
-import { View, Text, FlatList, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import * as React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import StudentDetailsScreen from './StudentDetailsScreen';
+// import StudentDashboard from './StudentDashboard';
 
-const usersData = [
-  { id: '1', name: 'Rahul Sharma', role: 'Student' },
-  { id: '2', name: 'Anjali Verma', role: 'Teacher' },
-  { id: '3', name: 'Karan Singh', role: 'Student' },
-  { id: '4', name: 'Pooja Gupta', role: 'Teacher' },
-];
 
-const ManageUsers = () => {
-
-  const handleEdit = (user) => {
-    Alert.alert('Edit User', `Edit ${user.name} (${user.role})`);
-  };
-
-  const handleDelete = (user) => {
-    Alert.alert(
-      'Delete User',
-      `Are you sure you want to delete ${user.name}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: () => console.log('Deleted', user.id) },
-      ]
-    );
-  };
-
-  const renderUserCard = ({ item }) => (
-    <View style={styles.card}>
-      <View style={styles.userInfo}>
-        <Text style={styles.name}>{item.name}</Text>
-        <Text style={styles.role}>{item.role}</Text>
-      </View>
-      <View style={styles.actions}>
-        <TouchableOpacity style={styles.editButton} onPress={() => handleEdit(item)}>
-          <Text style={styles.actionText}>Edit</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.deleteButton} onPress={() => handleDelete(item)}>
-          <Text style={styles.actionText}>Delete</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
-
+function Offline({ navigation }) {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Manage Users</Text>
-      <FlatList
-        data={usersData}
-        keyExtractor={(item) => item.id}
-        renderItem={renderUserCard}
-        contentContainerStyle={{ paddingBottom: 20 }}
-      />
+
+      {/* Goal Buttons */}
+      <View style={styles.grid}>
+
+        <TouchableOpacity style={styles.card}>
+
+          <Text style={styles.cardText}> Total Offline teachers :10 </Text>
+
+        </TouchableOpacity>
+
+        {/* <TouchableOpacity style={styles.card}>
+            
+          <Text style={styles.cardText}> Total Online Teachers  :10 </Text>
+          
+        </TouchableOpacity> */}
+
+
+      </View>
     </View>
   );
-};
+}
 
-export default ManageUsers;
+function Online() {
+  return (
+    <View style={styles.screenContainer}>
+
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 9')}>
+        <Text style={styles.cardText}>Total Online Teachers  :10 </Text>
+
+      </TouchableOpacity>
+
+      {/* <TouchableOpacity style={styles.card}>
+            
+          <Text style={styles.cardText}> Revenue month Feb  :1000</Text>
+        </TouchableOpacity> */}
+
+    </View>
+  );
+}
+
+const Tab = createMaterialTopTabNavigator();
+
+export default function ManageUsers({ navigation }) {
+  return (
+    <View style={{ flex: 1 }}>
+      {/* 👉 Text above the top tabs */}
+      <View style={styles.header}>
+        <Text style={styles.headerText}> Manage Users 📚</Text>
+      </View>
+
+      {/* 👉 Top Tabs Below */}
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: '#4b0f93ff',
+          tabBarInactiveTintColor: 'gray',
+          tabBarLabelStyle: { fontSize: 14, fontWeight: 'bold' },
+          tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
+        }}
+      >
+        <Tab.Screen name="Offline" component={Offline} />
+        <Tab.Screen name="Online" component={Online} />
+      </Tab.Navigator>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 15,
-    backgroundColor: '#F5F5F5',
+  header: {
+    padding: 16,
+    //alignItems: 'center',
+    backgroundColor: '#f9f9f9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
+  headerText: {
+    fontSize: 18,
+    fontWeight: '500',
     color: '#4b0f93ff',
-    marginBottom: 15,
-    textAlign: 'center',
+    alignItems: 'left',
+  },
+  screenContainer: {
+    flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+  },
+  grid: {
+    // flexDirection: 'row',
+    // justifyContent: 'space-around',
+    // marginTop: 20,
+    // paddingHorizontal: 10,
   },
   card: {
-    flexDirection: 'row',
+    width: '90%',
+    height: 45,
+    borderRadius: 15,
     alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: '#fff',
-    padding: 15,
-    marginBottom: 10,
-    borderRadius: 10,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 5,
-    elevation: 3,
+    borderWidth: 1,
+    backgroundColor: '#f9f9f9',
+    marginVertical: 4,
+    marginHorizontal: 20,
+    borderColor: '#4b0f93ff'
   },
-  userInfo: {
-    flex: 1,
-  },
-  name: {
-    fontSize: 18,
+  cardText: {
+    color: '#4b0f93ff',
+    fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    marginTop: 8,
   },
-  role: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 3,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  editButton: {
-    backgroundColor: '#4b0f93ff',
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    borderRadius: 5,
-  },
-  deleteButton: {
-    backgroundColor: '#FF4500',
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    borderRadius: 5,
-  },
-  actionText: {
-    color: '#fff',
-    fontWeight: 'bold',
-  },
+  subtitle: {
+    color: '#4b0f93ff',
+  }
+
 });

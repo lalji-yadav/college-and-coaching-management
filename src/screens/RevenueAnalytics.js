@@ -1,67 +1,128 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import * as React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import StudentDetailsScreen from './StudentDetailsScreen';
+// import StudentDashboard from './StudentDashboard';
 
-const RevenueAnalytics = () => {
+
+
+function Offline({ navigation }) {
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>Revenue Analytics</Text>
+    <View style={styles.container}>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Total Revenue</Text>
-        <Text style={styles.cardValue}>₹ 1,25,000</Text>
-      </View>
+      {/* Goal Buttons */}
+      <View style={styles.grid}>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Revenue This Month</Text>
-        <Text style={styles.cardValue}>₹ 25,000</Text>
-      </View>
+        <TouchableOpacity style={styles.card}
+          //  onPress={() => navigation.navigate('StudentDetailsScreen')}
+           >
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Revenue This Week</Text>
-        <Text style={styles.cardValue}>₹ 6,000</Text>
-      </View>
+          <Text style={styles.cardText}> Revenue month Jan  :1000</Text>
+          
+        </TouchableOpacity>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Revenue Today</Text>
-        <Text style={styles.cardValue}>₹ 1,200</Text>
+        <TouchableOpacity style={styles.card}>
+            
+          <Text style={styles.cardText}> Revenue month Feb  :1000</Text>
+          
+        </TouchableOpacity>
+
+
       </View>
-    </ScrollView>
+    </View>
   );
-};
+}
 
-export default RevenueAnalytics;
+function Online() {
+  return (
+    <View style={styles.screenContainer}>
+
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 9')}>
+        <Text style={styles.cardText}>Revenue month Jan  :1000</Text>
+
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}>
+            
+          <Text style={styles.cardText}> Revenue month Feb  :1000</Text>
+        </TouchableOpacity>
+
+    </View>
+  );
+}
+
+const Tab = createMaterialTopTabNavigator();
+
+export default function RevenueAnalytics({ navigation }) {
+  return (
+    <View style={{ flex: 1 }}>
+      {/* 👉 Text above the top tabs */}
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Revenue Analytics 📚</Text>
+      </View>
+
+      {/* 👉 Top Tabs Below */}
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: '#4b0f93ff',
+          tabBarInactiveTintColor: 'gray',
+          tabBarLabelStyle: { fontSize: 14, fontWeight: 'bold' },
+          tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
+        }}
+      >
+        <Tab.Screen name="Offline" component={Offline} />
+        <Tab.Screen name="Online" component={Online} />
+      </Tab.Navigator>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 15,
-    backgroundColor: '#f5f5f5',
+  header: {
+    padding: 16,
+    //alignItems: 'center',
+    backgroundColor: '#f9f9f9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
+  headerText: {
+    fontSize: 18,
+    fontWeight: '500',
     color: '#4b0f93ff',
-    textAlign: 'center',
-    marginBottom: 20,
+    alignItems: 'left',
+  },
+  screenContainer: {
+    flex: 1,
+   // justifyContent: 'center',
+   // alignItems: 'center',
+  },
+  grid: {
+    // flexDirection: 'row',
+    // justifyContent: 'space-around',
+    // marginTop: 20,
+    // paddingHorizontal: 10,
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    padding: 20,
-    marginBottom: 15,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 3,
+    width: '90%',
+    height: 45,
+    borderRadius: 15,
+    alignItems: 'center',
+    borderWidth: 1,
+    backgroundColor: '#f9f9f9',
+    marginVertical: 4,
+    marginHorizontal: 20,
+    borderColor: '#4b0f93ff'
   },
-  cardTitle: {
-    fontSize: 16,
-    color: '#333',
-    marginBottom: 8,
-  },
-  cardValue: {
-    fontSize: 20,
-    fontWeight: 'bold',
+  cardText: {
     color: '#4b0f93ff',
+    fontSize: 16,
+    fontWeight: '600',
+    marginTop: 8,
   },
+  subtitle: {
+    color: '#4b0f93ff',
+  }
+
 });

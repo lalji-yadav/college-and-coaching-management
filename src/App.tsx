@@ -11,6 +11,8 @@ import RevenueAnalytics from './screens/RevenueAnalytics';
 import FeeStructure from './screens/FeeStructures';
 import SpecialOffers from './screens/SpecialOffers';
 import ForgotPasswordScreen from './screens/ForgotPassword';
+import StudentDetailsScreen from './screens/StudentDetailsScreen';
+
 
 
 
@@ -78,6 +80,12 @@ const App = () => {
           name="ForgotPasswordScreen"
           component={ForgotPasswordScreen}
           options={{ title: 'Forgot Password' }}
+        />
+
+        <Stack.Screen
+          name="StudentDetailsScreen"
+          component={StudentDetailsScreen}
+          options={{ title: 'Student Details' }}
         />
 
 

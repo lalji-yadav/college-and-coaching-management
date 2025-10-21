@@ -1,102 +1,136 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import * as React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import StudentDetailsScreen from './StudentDetailsScreen';
+// import StudentDashboard from './StudentDashboard';
 
-const feeData = [
-  {
-    className: 'Class 9',
-    offline: '₹ 12,000',
-    online: '₹ 10,000',
-  },
-  {
-    className: 'Class 10',
-    offline: '₹ 14,000',
-    online: '₹ 11,500',
-  },
-  {
-    className: 'Class 11',
-    offline: '₹ 18,000',
-    online: '₹ 15,000',
-  },
-  {
-    className: 'Class 12',
-    offline: '₹ 20,000',
-    online: '₹ 17,000',
-  },
-  {
-    className: 'NEET Coaching',
-    offline: '₹ 25,000',
-    online: '₹ 20,000',
-  },
-  {
-    className: 'JEE Coaching',
-    offline: '₹ 28,000',
-    online: '₹ 22,500',
-  },
-];
 
-const FeeStructure = () => {
+
+function Offline({ navigation }) {
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>Fee Structure</Text>
-      {feeData.map((item, index) => (
-        <View key={index} style={styles.card}>
-          <Text style={styles.className}>{item.className}</Text>
-          <View style={styles.row}>
-            <Text style={styles.label}>Offline: </Text>
-            <Text style={styles.value}>{item.offline}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.label}>Online: </Text>
-            <Text style={styles.value}>{item.online}</Text>
-          </View>
-        </View>
-      ))}
-    </ScrollView>
-  );
-};
+    <View style={styles.container}>
 
-export default FeeStructure;
+      {/* Goal Buttons */}
+      <View style={styles.grid}>
+
+        <TouchableOpacity style={styles.card}>
+
+          <Text style={styles.cardText}> Add Fee </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}>
+
+          <Text style={styles.cardText}>Class 9 Fee - Science :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: Class 10')}>
+          <Text style={styles.cardText}>Class 10 Fee - Science :1000</Text>
+        </TouchableOpacity>
+
+
+      </View>
+    </View>
+  );
+}
+
+function Online() {
+  return (
+    <View style={styles.screenContainer}>
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.cardText}> Add Fee </Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 9')}>
+        <Text style={styles.cardText}>Class 9 :1000</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 10')}>
+        <Text style={styles.cardText}>Class 10 :1000</Text>
+      </TouchableOpacity>
+
+    </View>
+  );
+}
+
+const Tab = createMaterialTopTabNavigator();
+
+export default function FeeStructure({ navigation }) {
+  return (
+    <View style={{ flex: 1 }}>
+      {/* 👉 Text above the top tabs */}
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Fee Structure 📚</Text>
+        {/* <Text style={styles.headerText}>Explore All Exams At Divine</Text>
+        <Text style={styles.subtitle}>Choose your class or exam preparation</Text> */}
+
+      </View>
+
+      {/* 👉 Top Tabs Below */}
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: '#4b0f93ff',
+          tabBarInactiveTintColor: 'gray',
+          tabBarLabelStyle: { fontSize: 14, fontWeight: 'bold' },
+          tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
+        }}
+      >
+        <Tab.Screen name="Offline" component={Offline} />
+        <Tab.Screen name="Online" component={Online} />
+      </Tab.Navigator>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 15,
-    backgroundColor: '#f5f5f5',
+  header: {
+    padding: 16,
+    //alignItems: 'center',
+    backgroundColor: '#f9f9f9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
+  headerText: {
+    fontSize: 18,
+    fontWeight: '500',
     color: '#4b0f93ff',
-    textAlign: 'center',
-    marginBottom: 20,
+    alignItems: 'left',
+  },
+  screenContainer: {
+    flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+  },
+  grid: {
+    // flexDirection: 'row',
+    // justifyContent: 'space-around',
+    // marginTop: 20,
+    // paddingHorizontal: 10,
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    padding: 20,
-    marginBottom: 15,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 3,
+    width: '90%',
+    height: 45,
+    borderRadius: 15,
+    alignItems: 'center',
+    borderWidth: 1,
+    backgroundColor: '#f9f9f9',
+    marginVertical: 4,
+    marginHorizontal: 20,
+    borderColor: '#4b0f93ff'
   },
-  className: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 10,
-  },
-  row: {
-    flexDirection: 'row',
-    marginBottom: 5,
-  },
-  label: {
-    fontSize: 16,
-    color: '#555',
-  },
-  value: {
-    fontSize: 16,
-    fontWeight: 'bold',
+  cardText: {
     color: '#4b0f93ff',
+    fontSize: 16,
+    fontWeight: '600',
+    marginTop: 8,
   },
+  subtitle: {
+    color: '#4b0f93ff',
+  }
+
 });
+

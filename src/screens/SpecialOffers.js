@@ -1,86 +1,135 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import * as React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import StudentDetailsScreen from './StudentDetailsScreen';
+// import StudentDashboard from './StudentDashboard';
 
-const offers = [
-  {
-    title: 'Class 9 - Early Bird Offer',
-    description: 'Get 20% off on full-year offline coaching admission before 31st October.',
-    color: '#4CAF50',
-  },
-  {
-    title: 'Class 10 - Combo Discount',
-    description: 'Join both Maths & Science batches and get ₹3000 off total fees.',
-    color: '#2196F3',
-  },
-  {
-    title: 'Class 11 - Foundation Course Offer',
-    description: 'Enroll for NEET or JEE Foundation course and get 15% scholarship.',
-    color: '#FF9800',
-  },
-  {
-    title: 'Class 12 - Crash Course Special',
-    description: 'Flat ₹2000 off on 3-months crash course for Board + NEET/JEE.',
-    color: '#9C27B0',
-  },
-  {
-    title: 'NEET - Rank Booster Offer',
-    description: 'Get free access to NEET Test Series worth ₹1500 with yearly plan.',
-    color: '#E91E63',
-  },
-  {
-    title: 'JEE - Champion Batch Offer',
-    description: 'Avail 25% discount on JEE Advanced Offline Batch before 15th November.',
-    color: '#03A9F4',
-  },
-];
 
-const SpecialOffers = () => {
+
+function Offline({ navigation }) {
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.header}>🎁 Special Offers</Text>
+    <View style={styles.container}>
 
-      {offers.map((offer, index) => (
-        <View key={index} style={[styles.card, { backgroundColor: offer.color }]}>
-          <Text style={styles.title}>{offer.title}</Text>
-          <Text style={styles.description}>{offer.description}</Text>
-        </View>
-      ))}
-    </ScrollView>
+      {/* Goal Buttons */}
+      <View style={styles.grid}>
+
+        <TouchableOpacity style={styles.card}>
+          <Text style={styles.cardText}> Add Offer Details </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}>
+
+          <Text style={styles.cardText}>Class 9 - Science :1000</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}
+          onPress={() => console.log('Selected: Class 10')}>
+          <Text style={styles.cardText}>Class 10 - Science :1000</Text>
+        </TouchableOpacity>
+
+
+      </View>
+    </View>
   );
-};
+}
+
+function Online() {
+  return (
+    <View style={styles.screenContainer}>
+
+      <TouchableOpacity style={styles.card}>
+        <Text style={styles.cardText}> Add Offer Details </Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 9')}>
+        <Text style={styles.cardText}>Class 9 :1000</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.card}
+        onPress={() => console.log('Selected: Class 10')}>
+        <Text style={styles.cardText}>Class 10 :1000</Text>
+      </TouchableOpacity>
+
+    </View>
+  );
+}
+
+const Tab = createMaterialTopTabNavigator();
+
+export default function SpecialOffers({ navigation }) {
+  return (
+    <View style={{ flex: 1 }}>
+      {/* 👉 Text above the top tabs */}
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Special Offers 📚</Text>
+        {/* <Text style={styles.headerText}>Explore All Exams At Divine</Text>
+        <Text style={styles.subtitle}>Choose your class or exam preparation</Text> */}
+
+      </View>
+
+      {/* 👉 Top Tabs Below */}
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: '#4b0f93ff',
+          tabBarInactiveTintColor: 'gray',
+          tabBarLabelStyle: { fontSize: 14, fontWeight: 'bold' },
+          tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
+        }}
+      >
+        <Tab.Screen name="Offline" component={Offline} />
+        <Tab.Screen name="Online" component={Online} />
+      </Tab.Navigator>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F4F6F8',
-    padding: 15,
-  },
   header: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 15,
-    textAlign: 'center',
+    padding: 16,
+    //alignItems: 'center',
+    backgroundColor: '#f9f9f9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
+  },
+  headerText: {
+    fontSize: 18,
+    fontWeight: '500',
+    color: '#4b0f93ff',
+    alignItems: 'left',
+  },
+  screenContainer: {
+    flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+  },
+  grid: {
+    // flexDirection: 'row',
+    // justifyContent: 'space-around',
+    // marginTop: 20,
+    // paddingHorizontal: 10,
   },
   card: {
-    borderRadius: 12,
-    padding: 15,
-    marginVertical: 8,
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 4,
+    width: '90%',
+    height: 45,
+    borderRadius: 15,
+    alignItems: 'center',
+    borderWidth: 1,
+    backgroundColor: '#f9f9f9',
+    marginVertical: 4,
+    marginHorizontal: 20,
+    borderColor: '#4b0f93ff'
   },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 5,
+  cardText: {
+    color: '#4b0f93ff',
+    fontSize: 16,
+    fontWeight: '600',
+    marginTop: 8,
   },
-  description: {
-    fontSize: 14,
-    color: '#fff',
-  },
+  subtitle: {
+    color: '#4b0f93ff',
+  }
+
 });
 
-export default SpecialOffers;
