@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
-import AddTeacherForm from './AddTeachers';
-import ListOfStudents from './ListStudents';
-import ListOfTeachers from './ListTeachers';
+import AddCourse from './AddCourse';
+import AddSubject from './AddSubject';
+import CourseList from './CourseList';
 import ManageUsers from './ManageUsers';
 import RevenueAnalytics from './RevenueAnalytics';
 import FeeStructure from './FeeStructures';
@@ -28,29 +28,29 @@ const HomeScreen = ({ navigation }) => {
 
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
-          onPress={() => navigation.navigate('AddTeacherForm')}>
+          onPress={() => navigation.navigate('AddCourse')}>
       
           <Icon name="person-add" size={30} color="#f8efefff" style={{ marginRight: 8 }} />
-          <Text style={styles.cardText}>Add Teacher</Text>
+          <Text style={styles.cardText}>Add Course</Text>
         </TouchableOpacity>
 
         {/* List of Teachers */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
-          onPress={() => navigation.navigate('ListOfTeachers')}>
+          onPress={() => navigation.navigate('CourseList')}>
 
           <Icon name="list" size={30} color="#f8efefff" style={{ marginRight: 8 }} />
 
-          <Text style={styles.cardText}>List of Teachers</Text>
+          <Text style={styles.cardText}> Courses </Text>
         </TouchableOpacity>
 
         {/* List of Students */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
-          onPress={() => navigation.navigate('ListOfStudents')}>
+          onPress={() => navigation.navigate('AddSubject')}>
   
           <MaterialIcons name="list-alt" color="#f8efefff" size={30} />
-          <Text style={styles.cardText}>List of Students</Text>
+          <Text style={styles.cardText}>Add Subject</Text>
         </TouchableOpacity>
 
         {/* Analytics */}

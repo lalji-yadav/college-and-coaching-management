@@ -101,12 +101,12 @@ function Online() {
 
 const Tab = createMaterialTopTabNavigator();
 
-export default function ListOfStudents({ navigation }) {
+export default function AddSubject({ navigation }) {
   return (
     <View style={{ flex: 1 }}>
       {/* 👉 Text above the top tabs */}
       <View style={styles.header}>
-        <Text style={styles.headerText}>Total Students 📚</Text>
+        <Text style={styles.headerText}>Total Subject 📚</Text>
         {/* <Text style={styles.headerText}>Explore All Exams At Divine</Text>
         <Text style={styles.subtitle}>Choose your class or exam preparation</Text> */}
 

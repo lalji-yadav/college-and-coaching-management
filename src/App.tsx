@@ -3,9 +3,9 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import LoginScreen from './screens/LoginScreen';
 import HomeDashboard from './screens/HomeDashboard';
-import AddTeacherForm from './screens/AddTeachers';
-import ListOfTeachers from './screens/ListTeachers';
-import ListOfStudents from './screens/ListStudents';
+import AddCourse from './screens/AddCourse';
+import CourseList from './screens/CourseList';
+import AddSubject from './screens/AddSubject';
 import ManageUsers from './screens/ManageUsers';
 import RevenueAnalytics from './screens/RevenueAnalytics';
 import FeeStructure from './screens/FeeStructures';
@@ -35,21 +35,21 @@ const App = () => {
         />
 
         <Stack.Screen
-          name="AddTeacherForm"
-          component={AddTeacherForm}
-          options={{ title: 'Add Teacher' }}
+          name="AddCourse"
+          component={AddCourse}
+          options={{ title: 'Add Course' }}
         />
 
         <Stack.Screen
-          name="ListOfTeachers"
-          component={ListOfTeachers}
-          options={{ title: 'Teachers' }}
+          name="CourseList"
+          component={CourseList}
+          options={{ title: 'Courses' }}
         />
 
         <Stack.Screen
-          name="ListOfStudents"
-          component={ListOfStudents}
-          options={{ title: 'Students' }}
+          name="AddSubject"
+          component={AddSubject}
+          options={{ title: 'Subject' }}
         />
 
         <Stack.Screen

@@ -11,7 +11,7 @@ const initialTeachers = [
   { id: '4', name: 'Priya Yadav', email: 'priya@gmail.com', phone: '9001122334', subject: 'History', salary: '30000' },
 ];
 
-const ListOfTeachers = () => {
+const CourseList = () => {
   const [teachers, setTeachers] = useState(initialTeachers);
   const [selectedTeacher, setSelectedTeacher] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -78,7 +78,7 @@ const ListOfTeachers = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>List of Teachers</Text>
+      <Text style={styles.title}> Courses </Text>
 
       <FlatList
         data={teachers}
@@ -152,7 +152,7 @@ const ListOfTeachers = () => {
   );
 };
 
-export default ListOfTeachers;
+export default CourseList;
 
 const styles = StyleSheet.create({
   container: {

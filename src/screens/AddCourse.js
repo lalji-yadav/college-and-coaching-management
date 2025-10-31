@@ -13,7 +13,7 @@ const teacherSchema = yup.object().shape({
   salary: yup.string().required('Salary is required'),
 });
 
-const AddTeacherForm = () => {
+const AddCourse = () => {
   const { control, handleSubmit, reset, formState: { errors } } = useForm({
     resolver: yupResolver(teacherSchema),
   });
@@ -166,4 +166,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AddTeacherForm;
+export default AddCourse;
