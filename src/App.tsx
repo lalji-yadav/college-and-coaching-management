@@ -4,15 +4,14 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import LoginScreen from './screens/LoginScreen';
 import HomeDashboard from './screens/HomeDashboard';
 import AddCourse from './screens/AddCourse';
-import CourseList from './screens/CourseList';
+import ContentList from './screens/ContentList';
 import AddSubject from './screens/AddSubject';
 import ManageUsers from './screens/ManageUsers';
 import RevenueAnalytics from './screens/RevenueAnalytics';
-import FeeStructure from './screens/FeeStructures';
+import FeeStructure from './screens/Teachers';
 import SpecialOffers from './screens/SpecialOffers';
 import ForgotPasswordScreen from './screens/ForgotPassword';
-import StudentDetailsScreen from './screens/StudentDetailsScreen';
-
+// import StudentDetailsScreen from './screens/StudentDetailsScreen';
 
 
 
@@ -37,19 +36,19 @@ const App = () => {
         <Stack.Screen
           name="AddCourse"
           component={AddCourse}
-          options={{ title: 'Add Course' }}
-        />
-
-        <Stack.Screen
-          name="CourseList"
-          component={CourseList}
-          options={{ title: 'Courses' }}
+          options={{ title: 'Course' }}
         />
 
         <Stack.Screen
           name="AddSubject"
           component={AddSubject}
           options={{ title: 'Subject' }}
+        />
+
+        <Stack.Screen
+          name="ContentList"
+          component={ContentList}
+          options={{ title: 'Content' }}
         />
 
         <Stack.Screen
@@ -82,11 +81,11 @@ const App = () => {
           options={{ title: 'Forgot Password' }}
         />
 
-        <Stack.Screen
+        {/* <Stack.Screen
           name="StudentDetailsScreen"
           component={StudentDetailsScreen}
           options={{ title: 'Student Details' }}
-        />
+        /> */}
 
 
       </Stack.Navigator>

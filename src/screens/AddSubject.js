@@ -1,8 +1,8 @@
-import * as React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import StudentDetailsScreen from './StudentDetailsScreen';
+// import StudentDetailsScreen from './StudentDetailsScreen';
 // import StudentDashboard from './StudentDashboard';
 
 
@@ -14,86 +14,55 @@ function Offline({ navigation }) {
       {/* Goal Buttons */}
       <View style={styles.grid}>
 
-        <TouchableOpacity style={styles.card}
-           onPress={() => navigation.navigate('StudentDetailsScreen')}
-          >
-          <Text style={styles.cardText}>Class 9 - Science :1000</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card}
-          onPress={() => console.log('Selected: Class 10')}>
-          <Text style={styles.cardText}>Class 10 - Science :1000</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card}
-          onPress={() => console.log('Selected: Class 11')}>
-          <Text style={styles.cardText}>Class 11 - Science :1000</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card}
-          onPress={() => console.log('Selected: Class 12')}>
-          <Text style={styles.cardText}>Class 12 - Science :1000</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card}
-          onPress={() => console.log('Selected: NEET')}>
-          <Text style={styles.cardText}>NEET Preparation :1000</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card}
-          onPress={() => console.log('Selected: JEE')}>
-          <Text style={styles.cardText}>JEE Advanced :1000</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card}
-          onPress={() => console.log('Selected: Others')}>
-          <Text style={styles.cardText}>Others</Text>
-        </TouchableOpacity>
-
-
       </View>
     </View>
   );
 }
 
 function Online() {
+
+  const [name, setName] = useState('');
+  
+    const handleSubmit = () => {
+      console.log('Name:', name);
+    };
+
   return (
     <View style={styles.screenContainer}>
 
-      <TouchableOpacity style={styles.card}
-        onPress={() => console.log('Selected: Class 9')}>
-        <Text style={styles.cardText}>Class 9 :1000</Text>
-      </TouchableOpacity>
+      <Text style={styles.cardText}> Add Subject in Course </Text>
+            <View>
+      
+              <TextInput
+                style={styles.input}
+                placeholder="Enter subject name"
+                value={name}
+                onChangeText={setName}
+              />
+      
+              <TextInput
+                style={styles.input}
+                placeholder="Enter course name from dopdown"
+                value={name}
+                onChangeText={setName}
+              />
+      
+              <TextInput
+                style={styles.input}
+                placeholder="Enter other details"
+                value={name}
+                onChangeText={setName}
+              />
+      
+              <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+                <Text style={styles.buttonText}>Submit</Text>
+              </TouchableOpacity>
+      
+            </View>
+      
+            <Text style={styles.cardText}> List of subject </Text>
 
-      <TouchableOpacity style={styles.card}
-        onPress={() => console.log('Selected: Class 10')}>
-        <Text style={styles.cardText}>Class 10 :1000</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.card}
-        onPress={() => console.log('Selected: Class 11')}>
-        <Text style={styles.cardText}>Class 11 :1000</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.card}
-        onPress={() => console.log('Selected: Class 12')}>
-        <Text style={styles.cardText}>Class 12 :1000</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.card}
-        onPress={() => console.log('Selected: NEET')}>
-        <Text style={styles.cardText}>NEET :1000</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.card}
-        onPress={() => console.log('Selected: JEE')}>
-        <Text style={styles.cardText}>JEE :1000</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.card}
-        onPress={() => console.log('Selected: Others')}>
-        <Text style={styles.cardText}>Others</Text>
-      </TouchableOpacity>
+      
 
     </View>
   );
@@ -107,8 +76,6 @@ export default function AddSubject({ navigation }) {
       {/* 👉 Text above the top tabs */}
       <View style={styles.header}>
         <Text style={styles.headerText}>Total Subject 📚</Text>
-        {/* <Text style={styles.headerText}>Explore All Exams At Divine</Text>
-        <Text style={styles.subtitle}>Choose your class or exam preparation</Text> */}
 
       </View>
 
@@ -121,8 +88,9 @@ export default function AddSubject({ navigation }) {
           tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
         }}
       >
-        <Tab.Screen name="Offline" component={Offline} />
         <Tab.Screen name="Online" component={Online} />
+        <Tab.Screen name="Offline" component={Offline} />
+        
       </Tab.Navigator>
     </View>
   );
@@ -169,9 +137,37 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     marginTop: 8,
+    marginLeft:15
   },
   subtitle: {
     color: '#4b0f93ff',
-  }
+  },
+
+
+
+  input: {
+    width: '80',
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    padding: 6,
+    marginHorizontal: 20,
+    marginBottom: 0,
+    marginTop: 10
+  },
+  button: {
+    backgroundColor: '#4b0f93ff',
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    borderRadius: 8,
+    width: '50%',
+    marginHorizontal: 80,
+    marginTop: 20
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    textAlign: 'center'
+  },
 
 });

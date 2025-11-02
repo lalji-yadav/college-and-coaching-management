@@ -72,8 +72,10 @@ export default function RevenueAnalytics({ navigation }) {
           tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
         }}
       >
-        <Tab.Screen name="Offline" component={Offline} />
+
         <Tab.Screen name="Online" component={Online} />
+        <Tab.Screen name="Offline" component={Offline} />
+        
       </Tab.Navigator>
     </View>
   );

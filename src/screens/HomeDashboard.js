@@ -2,10 +2,10 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions } from 'react-native';
 import AddCourse from './AddCourse';
 import AddSubject from './AddSubject';
-import CourseList from './CourseList';
+import ContentList from './ContentList';
 import ManageUsers from './ManageUsers';
 import RevenueAnalytics from './RevenueAnalytics';
-import FeeStructure from './FeeStructures';
+import FeeStructure from './Teachers';
 import SpecialOffers from './SpecialOffers';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -24,33 +24,33 @@ const HomeScreen = ({ navigation }) => {
 
       <View style={styles.grid}>
 
-        {/* Add Teacher */}
+        {/* Add Courses */}
 
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
           onPress={() => navigation.navigate('AddCourse')}>
       
           <Icon name="person-add" size={30} color="#f8efefff" style={{ marginRight: 8 }} />
-          <Text style={styles.cardText}>Add Course</Text>
+          <Text style={styles.cardText}>Course</Text>
         </TouchableOpacity>
 
-        {/* List of Teachers */}
-        <TouchableOpacity
-          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
-          onPress={() => navigation.navigate('CourseList')}>
-
-          <Icon name="list" size={30} color="#f8efefff" style={{ marginRight: 8 }} />
-
-          <Text style={styles.cardText}> Courses </Text>
-        </TouchableOpacity>
-
-        {/* List of Students */}
+        {/* Add subject */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
           onPress={() => navigation.navigate('AddSubject')}>
   
           <MaterialIcons name="list-alt" color="#f8efefff" size={30} />
-          <Text style={styles.cardText}>Add Subject</Text>
+          <Text style={styles.cardText}> Subject  </Text>
+        </TouchableOpacity>
+
+        {/* add content */}
+        <TouchableOpacity
+          style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
+          onPress={() => navigation.navigate('ContentList')}>
+
+          <Icon name="list" size={30} color="#f8efefff" style={{ marginRight: 8 }} />
+
+          <Text style={styles.cardText}> Content  </Text>
         </TouchableOpacity>
 
         {/* Analytics */}
@@ -60,7 +60,7 @@ const HomeScreen = ({ navigation }) => {
 
       <Icon name="money" size={30} color="#d3c209ff" style={{ marginRight: 8 }} /> 
 
-          <Text style={styles.cardText}>💰 Revenue </Text>
+          <Text style={styles.cardText}>💰 Order/Revenue </Text>
         </TouchableOpacity>
 
         {/* Manage */}
@@ -69,16 +69,16 @@ const HomeScreen = ({ navigation }) => {
           onPress={() => navigation.navigate('ManageUsers')}>
 
           <MaterialIcons name="manage-accounts" color="#f8efefff" size={30} />
-          <Text style={styles.cardText}>Manage Users</Text>
+          <Text style={styles.cardText}>Manage Student </Text>
         </TouchableOpacity>
 
-        {/* Fee Structures */}
+        {/* Teachers */}
         <TouchableOpacity
           style={[styles.card, { backgroundColor: '#4b0f93ff' }]}
           onPress={() => navigation.navigate('FeeStructure')}>
 
           <MaterialIcons name="menu-book" color="#f8efefff" size={30} />
-          <Text style={styles.cardText}>Fee Structures</Text>
+          <Text style={styles.cardText}>Teacher </Text>
         </TouchableOpacity>
 
         {/* Special Offers */}
@@ -87,7 +87,7 @@ const HomeScreen = ({ navigation }) => {
           onPress={() => navigation.navigate('SpecialOffers')}>
 
           <MaterialIcons name="local-offer" color="#f8efefff" size={30} />  
-          <Text style={styles.cardText}>Special Offers</Text>
+          <Text style={styles.cardText}>Special Offers  </Text>
         </TouchableOpacity>
 
         {/* More Courses */}
@@ -96,7 +96,7 @@ const HomeScreen = ({ navigation }) => {
           onPress={() => navigation.navigate('MoreCoursesScreen')}>
 
           <MaterialIcons name="more" color="#f8efefff" size={24} />
-          <Text style={styles.cardText}>More Courses</Text>
+          <Text style={styles.cardText}> Notification </Text>
         </TouchableOpacity>
 
       </View>

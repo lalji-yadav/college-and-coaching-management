@@ -1,169 +1,266 @@
-import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
-import { useForm, Controller } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+// import StudentDetailsScreen from './StudentDetailsScreen';
+// import StudentDashboard from './StudentDashboard';
 
-// Validation schema
-const teacherSchema = yup.object().shape({
-  name: yup.string().required('Name is required'),
-  email: yup.string().email('Invalid email').required('Email is required'),
-  phone: yup.string().matches(/^[0-9]{10}$/, 'Phone must be 10 digits').required('Phone is required'),
-  subject: yup.string().required('Subject is required'),
-  salary: yup.string().required('Salary is required'),
-});
 
-const AddCourse = () => {
-  const { control, handleSubmit, reset, formState: { errors } } = useForm({
-    resolver: yupResolver(teacherSchema),
-  });
 
-  const onSubmit = (data) => {
-    Alert.alert('Success', `Teacher Added:\nName: ${data.name}\nEmail: ${data.email}`);
-    reset();
+function Offline({ navigation }) {
+
+  const [name, setName] = useState('');
+
+  const handleSubmit = () => {
+    console.log('Name:', name);
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <View style={styles.container}>
+
+      <Text style={styles.cardText}> Add Offline Course </Text>
+      <View>
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course name"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course duration"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Total fee"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Total fee one time payment"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course total test"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course other details"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+          <Text style={styles.buttonText}>Submit</Text>
+        </TouchableOpacity>
+
+      </View>
+
+      <Text style={styles.cardText}> Offline Course list </Text>
 
 
-      {/* <Text style={styles.title}>Add Teacher</Text> */}
-
-      {/* Name */}
-      <Text style={styles.label}>Name</Text>
-      <Controller
-        control={control}
-        name="name"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={[styles.input, errors.name && styles.errorInput]}
-            placeholder="Enter teacher name"
-            value={value}
-            onChangeText={onChange}
-          />
-        )}
-      />
-      {errors.name && <Text style={styles.errorText}>{errors.name.message}</Text>}
-
-      {/* Email */}
-      <Text style={styles.label}>Email</Text>
-      <Controller
-        control={control}
-        name="email"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={[styles.input, errors.email && styles.errorInput]}
-            placeholder="Enter email"
-            value={value}
-            onChangeText={onChange}
-            keyboardType="email-address"
-          />
-        )}
-      />
-      {errors.email && <Text style={styles.errorText}>{errors.email.message}</Text>}
-
-      {/* Phone */}
-      <Text style={styles.label}>Phone</Text>
-      <Controller
-        control={control}
-        name="phone"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={[styles.input, errors.phone && styles.errorInput]}
-            placeholder="Enter phone number"
-            value={value}
-            onChangeText={onChange}
-            keyboardType="numeric"
-          />
-        )}
-      />
-      {errors.phone && <Text style={styles.errorText}>{errors.phone.message}</Text>}
-
-      {/* Subject */}
-      <Text style={styles.label}>Subject</Text>
-      <Controller
-        control={control}
-        name="subject"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={[styles.input, errors.subject && styles.errorInput]}
-            placeholder="Enter subject"
-            value={value}
-            onChangeText={onChange}
-          />
-        )}
-      />
-      {errors.subject && <Text style={styles.errorText}>{errors.subject.message}</Text>}
-
-      {/* Salary */}
-      <Text style={styles.label}>Salary</Text>
-      <Controller
-        control={control}
-        name="salary"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={[styles.input, errors.subject && styles.errorInput]}
-            placeholder="Enter Salary"
-            value={value}
-            onChangeText={onChange}
-          />
-        )}
-      />
-      {errors.salary && <Text style={styles.errorText}>{errors.salary.message}</Text>}
-
-      {/* Submit */}
-      <TouchableOpacity style={styles.button} onPress={handleSubmit(onSubmit)}>
-        <Text style={styles.buttonText}>Add Teacher</Text>
-      </TouchableOpacity>
-    </ScrollView>
+    </View>
   );
-};
+}
+
+
+
+function Online() {
+
+  const [name, setName] = useState('');
+
+  const handleSubmit = () => {
+    console.log('Name:', name);
+  };
+  
+  return (
+    <View style={styles.screenContainer}>
+
+      <Text style={styles.cardText}> Add Online Course </Text>
+      <View>
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course name"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course type"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course description"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course duration"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course prise"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course isActive"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Enter course other"
+          value={name}
+          onChangeText={setName}
+        />
+
+        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+          <Text style={styles.buttonText}>Submit</Text>
+        </TouchableOpacity>
+
+      </View>
+
+      <Text style={styles.cardText}> Online Course list </Text>
+
+
+
+
+
+    </View>
+  );
+}
+
+const Tab = createMaterialTopTabNavigator();
+
+export default function AddCourse({ navigation }) {
+  return (
+    <View style={{ flex: 1 }}>
+      {/* 👉 Text above the top tabs */}
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Total Courses 📚</Text>
+        {/* <Text style={styles.headerText}>Explore All Exams At Divine</Text>
+        <Text style={styles.subtitle}>Choose your class or exam preparation</Text> */}
+
+      </View>
+
+      {/* 👉 Top Tabs Below */}
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: '#4b0f93ff',
+          tabBarInactiveTintColor: 'gray',
+          tabBarLabelStyle: { fontSize: 14, fontWeight: 'bold' },
+          tabBarIndicatorStyle: { backgroundColor: '#4b0f93ff' },
+        }}
+      >
+
+        <Tab.Screen name="Online" component={Online} />
+        <Tab.Screen name="Offline" component={Offline} />
+        
+      </Tab.Navigator>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 20,
-    flexGrow: 1,
-    backgroundColor: '#f7f9fc',
+  header: {
+    padding: 16,
+    //alignItems: 'center',
+    backgroundColor: '#f9f9f9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
   },
-  title: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    marginBottom: 20,
-    color: '#2c3e50',
-    textAlign: 'center',
+  headerText: {
+    fontSize: 18,
+    fontWeight: '500',
+    color: '#4b0f93ff',
+    alignItems: 'left',
   },
-  label: {
-    marginTop: 10,
-    marginBottom: 5,
-    fontSize: 14,
+  screenContainer: {
+    flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+  },
+  grid: {
+    // flexDirection: 'row',
+    // justifyContent: 'space-around',
+    // marginTop: 20,
+    // paddingHorizontal: 10,
+  },
+  card: {
+    width: '90%',
+    height: 45,
+    borderRadius: 15,
+    alignItems: 'center',
+    borderWidth: 1,
+    backgroundColor: '#f9f9f9',
+    marginVertical: 4,
+    marginHorizontal: 20,
+    borderColor: '#4b0f93ff'
+  },
+  cardText: {
+    color: '#4b0f93ff',
+    fontSize: 16,
+    fontWeight: '600',
+    marginTop: 8,
+    marginLeft:15
+  },
+  subtitle: {
     color: '#4b0f93ff',
   },
+
+
   input: {
-    padding: 8,
-    borderRadius: 8,
+    width: '80',
     borderWidth: 1,
-    borderColor: '#dcdde1',
-    backgroundColor: '#fff',
-  },
-  errorInput: {
-    borderColor: '#e74c3c',
-  },
-  errorText: {
-    color: '#e74c3c',
-    marginTop: 5,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    padding: 6,
+    marginHorizontal: 20,
+    marginBottom: 0,
+    marginTop: 10
   },
   button: {
     backgroundColor: '#4b0f93ff',
-    padding: 15,
-    marginTop: 20,
+    paddingVertical: 12,
+    paddingHorizontal: 25,
     borderRadius: 8,
-    alignItems: 'center',
+    width: '50%',
+    marginHorizontal: 80,
+    marginTop: 20
   },
   buttonText: {
     color: '#fff',
     fontWeight: 'bold',
-    fontSize: 18,
+    textAlign: 'center'
   },
+
+
 });
 
-export default AddCourse;
