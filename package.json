@@ -11,10 +11,12 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
+    "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native-vector-icons/material-icons": "^12.3.0",
     "@react-navigation/material-top-tabs": "^7.3.8",
     "@react-navigation/native-stack": "^7.3.28",
     "@react-navigation/stack": "^7.4.10",
+    "axios": "^1.13.1",
     "react": "18.3.1",
     "react-hook-form": "^7.65.0",
     "react-native": "0.75.3",

@@ -1,19 +1,73 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, TextInput } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 // import StudentDetailsScreen from './StudentDetailsScreen';
 // import StudentDashboard from './StudentDashboard';
-
+import { createOfflineCourseData, createOnlineCourseData, getAllOfflineCoursesData } from '../services/courses.service';
 
 
 function Offline({ navigation }) {
 
-  const [name, setName] = useState('');
+  const [offlineCourses, setOfflineCourses] = useState([]);
 
-  const handleSubmit = () => {
-    console.log('Name:', name);
+  const [courseName, setcourseName] = useState('');
+  const [courseDuration, setcourseDuration] = useState('');
+  const [totalFee, settotalFee] = useState('');
+  const [oneTimePaymentFee, setoneTimePaymentFee] = useState('');
+  const [courseTotalTest, setcourseTotalTest] = useState('');
+  const [courseIsActive, setcourseIsActive] = useState('');
+
+  useEffect(() => {
+    findCreateOfflineCourse()
+  }, []);
+
+  const findCreateOfflineCourse = async () =>{
+    console.log('find findCreateOfflineCourse')
+
+    try {
+      const data = await getAllOfflineCoursesData();
+      setCourses(data);
+    } catch (err) {
+      console.log('Error loading offline courses:', err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const handleCreateOfflineCourse = async () => {
+    try {
+
+      if (courseName === '' || courseDuration === '' || totalFee === '' || oneTimePaymentFee === '' ||
+        courseTotalTest === '' || courseIsActive === ''
+      ) {
+        Alert.alert('Error', 'Please enter every field data');
+      } else {
+
+        let data = await createOfflineCourseData(courseName, courseDuration, totalFee, oneTimePaymentFee, courseTotalTest, courseIsActive)
+
+
+        Alert.alert('Success', 'Offline course has been created successfully');
+        console.log('Offline course created:', data);
+
+        // ✅ Reset form fields
+        setcourseName('');
+        setcourseDuration('');
+        settotalFee('');
+        setoneTimePaymentFee('');
+        setcourseTotalTest('');
+        setcourseIsActive('');
+      }
+
+    } catch (err) {
+
+      console.log('createOfflineCourse error:', err);
+      Alert.alert('Error', 'Something went wrong while creating course');
+
+    }
   };
+
+
 
   return (
     <View style={styles.container}>
@@ -24,50 +78,59 @@ function Offline({ navigation }) {
         <TextInput
           style={styles.input}
           placeholder="Enter course name"
-          value={name}
-          onChangeText={setName}
+          value={courseName}
+          onChangeText={setcourseName}
         />
 
         <TextInput
           style={styles.input}
           placeholder="Enter course duration"
-          value={name}
-          onChangeText={setName}
+          value={courseDuration}
+          onChangeText={setcourseDuration}
+          keyboardType="numeric"
         />
 
         <TextInput
           style={styles.input}
           placeholder="Total fee"
-          value={name}
-          onChangeText={setName}
+          value={totalFee}
+          onChangeText={settotalFee}
+          keyboardType="numeric"
         />
 
         <TextInput
           style={styles.input}
           placeholder="Total fee one time payment"
-          value={name}
-          onChangeText={setName}
+          value={oneTimePaymentFee}
+          onChangeText={setoneTimePaymentFee}
+          keyboardType="numeric"
         />
 
         <TextInput
           style={styles.input}
           placeholder="Enter course total test"
-          value={name}
-          onChangeText={setName}
+          value={courseTotalTest}
+          onChangeText={setcourseTotalTest}
+          keyboardType="numeric"
         />
 
         <TextInput
           style={styles.input}
-          placeholder="Enter course other details"
-          value={name}
-          onChangeText={setName}
+          placeholder="Enter course isActive"
+          value={courseIsActive}
+          onChangeText={setcourseIsActive}
         />
 
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+        <TouchableOpacity style={styles.button} onPress={handleCreateOfflineCourse}>
           <Text style={styles.buttonText}>Submit</Text>
         </TouchableOpacity>
 
       </View>
+
+
+      <TouchableOpacity style={styles.button} onPress={findCreateOfflineCourse}>
+          <Text style={styles.buttonText}> Offline Course list </Text>
+      </TouchableOpacity>
 
       <Text style={styles.cardText}> Offline Course list </Text>
 
@@ -80,12 +143,48 @@ function Offline({ navigation }) {
 
 function Online() {
 
-  const [name, setName] = useState('');
+  const [courseName, setcourseName] = useState('');
+  const [courseType, setcourseType] = useState('');
+  const [courseDescription, setcourseDescription] = useState('');
+  const [courseDuration, setcourseDuration] = useState('');
+  const [coursePrice, setcoursePrice] = useState('');
+  const [courseIsActive, setcourseIsActive] = useState('');
 
-  const handleSubmit = () => {
-    console.log('Name:', name);
+  const handleCreateOnlineCourse = async () => {
+    try {
+
+      if (courseName === '' || courseType === '' || courseDescription === '' || courseDuration === '' ||
+        coursePrice === '' || courseIsActive === ''
+      ) {
+        Alert.alert('Error', 'Please enter every field');
+      } else {
+
+        console.log("online form data--->", courseName, coursePrice, courseIsActive)
+
+        let data = await createOnlineCourseData(courseName, courseType, courseDescription, courseDuration,
+          coursePrice, courseIsActive)
+
+        Alert.alert('Success', 'Online course has been created successfully');
+        console.log('Online course created:', data);
+
+        // ✅ Reset form fields
+        setcourseName('');
+        setcourseType('');
+        setcourseDescription('');
+        setcourseDuration('');
+        setcoursePrice('');
+        setcourseIsActive('');
+
+      }
+
+    } catch (err) {
+
+      console.log('handleCreateOnlineCourse error:', err);
+      Alert.alert('Error', 'Something went wrong while creating course');
+
+    }
   };
-  
+
   return (
     <View style={styles.screenContainer}>
 
@@ -95,63 +194,54 @@ function Online() {
         <TextInput
           style={styles.input}
           placeholder="Enter course name"
-          value={name}
-          onChangeText={setName}
+          value={courseName}
+          onChangeText={setcourseName}
         />
 
         <TextInput
           style={styles.input}
           placeholder="Enter course type"
-          value={name}
-          onChangeText={setName}
+          value={courseType}
+          onChangeText={setcourseType}
         />
 
         <TextInput
           style={styles.input}
           placeholder="Enter course description"
-          value={name}
-          onChangeText={setName}
+          value={courseDescription}
+          onChangeText={setcourseDescription}
         />
 
         <TextInput
           style={styles.input}
           placeholder="Enter course duration"
-          value={name}
-          onChangeText={setName}
+          value={courseDuration}
+          onChangeText={setcourseDuration}
+          keyboardType="numeric"
         />
 
         <TextInput
           style={styles.input}
-          placeholder="Enter course prise"
-          value={name}
-          onChangeText={setName}
+          placeholder="Enter course Prise"
+          value={coursePrice}
+          onChangeText={setcoursePrice}
+          keyboardType="numeric"
         />
 
         <TextInput
           style={styles.input}
           placeholder="Enter course isActive"
-          value={name}
-          onChangeText={setName}
+          value={courseIsActive}
+          onChangeText={setcourseIsActive}
         />
 
-        <TextInput
-          style={styles.input}
-          placeholder="Enter course other"
-          value={name}
-          onChangeText={setName}
-        />
-
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+        <TouchableOpacity style={styles.button} onPress={handleCreateOnlineCourse}>
           <Text style={styles.buttonText}>Submit</Text>
         </TouchableOpacity>
 
       </View>
 
       <Text style={styles.cardText}> Online Course list </Text>
-
-
-
-
 
     </View>
   );
@@ -182,7 +272,7 @@ export default function AddCourse({ navigation }) {
 
         <Tab.Screen name="Online" component={Online} />
         <Tab.Screen name="Offline" component={Offline} />
-        
+
       </Tab.Navigator>
     </View>
   );
@@ -229,7 +319,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     marginTop: 8,
-    marginLeft:15
+    marginLeft: 15
   },
   subtitle: {
     color: '#4b0f93ff',

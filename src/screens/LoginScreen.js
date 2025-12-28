@@ -6,6 +6,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '@react-native-vector-icons/material-icons';
 import ForgotPasswordScreen from './ForgotPassword';
+import { login } from '../services/auth.service';
 
 
 const LoginScreen = ({ navigation }) => {
@@ -13,13 +14,28 @@ const LoginScreen = ({ navigation }) => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = () => {
-    if (userId === '' || password === '') {
-      Alert.alert('Error', 'Please enter both User ID and Password'); 
-    } else {
-      navigation.navigate('Home', { user: userId });
+  const handleLogin = async () => {
+    try {
+
+      if (userId === '' || password === '') {
+        Alert.alert('Error', 'Please enter both User ID and Password');
+      } else {
+
+        const res = await login(userId, password);
+        // console.log("res login------->", res)
+        // Alert.alert('Welcome', res.data.user.name);
+
+        navigation.navigate('Home', { user: userId });
+      }
+
+    } catch (err) {
+
+      console.log("error---login", err)
+      Alert.alert('Error', err.response?.data?.message || 'Please enter correct User ID and Password');
     }
   };
+
+
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#f7f9fc' }}>
@@ -63,7 +79,7 @@ const LoginScreen = ({ navigation }) => {
             <Text style={styles.buttonText}>Submit</Text>
           </TouchableOpacity>
 
-          <Text style={styles.forgotPassword}  onPress={() => navigation.navigate('ForgotPasswordScreen')}>
+          <Text style={styles.forgotPassword} onPress={() => navigation.navigate('ForgotPasswordScreen')}>
             Forgot password?</Text>
 
         </ScrollView>
